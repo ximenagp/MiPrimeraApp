@@ -8,52 +8,97 @@
     tools:context=".MainActivity2">
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/layoutNum1"
-        android:layout_width="325dp"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="116dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
+        android:id="@+id/txtnum1"
+        android:layout_width="300dp"
+        android:layout_height="100dp"
+        android:layout_marginTop="92dp"
+        app:layout_constraintEnd_toEndOf="@+id/txtnum2"
+        app:layout_constraintHorizontal_bias="0.576"
+        app:layout_constraintStart_toStartOf="@+id/txtnum2"
         app:layout_constraintTop_toTopOf="parent">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/txtnum1"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/ingresa_el_primer_n_mero"
-            android:inputType="number" /> <!-- Optimización: Teclado numérico -->
+            android:layout_width="300dp"
+            android:layout_height="100dp"
+            android:hint="@string/num1" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <com.google.android.material.textfield.TextInputLayout
-        android:id="@+id/layoutNum2"
-        android:layout_width="322dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/layoutNum1"
-        app:layout_constraintVertical_bias="0.063">
+        android:id="@+id/txtnum2"
+        android:layout_width="320dp"
+        android:layout_height="117dp"
+        android:layout_marginTop="20dp"
+        app:layout_constraintEnd_toEndOf="@+id/btnSuma"
+        app:layout_constraintHorizontal_bias="0.703"
+        app:layout_constraintStart_toStartOf="@+id/btnSuma"
+        app:layout_constraintTop_toBottomOf="@+id/txtnum1">
 
         <com.google.android.material.textfield.TextInputEditText
-            android:id="@+id/txtnum2"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="@string/ingresa_el_segundo_n_mero"
-            android:inputType="number" /> <!-- Optimización: Teclado numérico -->
+            android:id="@+id/textInputEditText"
+            android:layout_width="305dp"
+            android:layout_height="92dp"
+            android:hint="@string/num2" />
     </com.google.android.material.textfield.TextInputLayout>
 
     <Button
         android:id="@+id/btnSuma"
-        android:layout_width="249dp"
-        android:layout_height="65dp"
+        android:layout_width="270dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="20dp"
+        android:background="#5B25E9"
         android:text="@string/suma"
-        android:backgroundTint="#661FE9"
-        android:textColor="#FFFEFE"
+        android:textColor="#FCFFFFFF"
+        android:textSize="20sp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="@+id/btnResta"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/btnResta"
+        app:layout_constraintTop_toBottomOf="@+id/txtnum2" />
+
+    <Button
+        android:id="@+id/btnResta"
+        android:layout_width="270dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="20dp"
+        android:background="#5B25E9"
+        android:text="@string/resta"
+        android:textColor="#FCFFFFFF"
+        android:textSize="20sp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="@+id/btnMultiplica"
+        app:layout_constraintHorizontal_bias="0.496"
+        app:layout_constraintStart_toStartOf="@+id/btnMultiplica"
+        app:layout_constraintTop_toBottomOf="@+id/btnSuma" />
+
+    <Button
+        android:id="@+id/btnMultiplica"
+        android:layout_width="270dp"
+        android:layout_height="70dp"
+        android:layout_marginTop="20dp"
+        android:background="#5B25E9"
+        android:text="@string/multiplica"
+        android:textColor="#FCFFFFFF"
+        android:textSize="20sp"
+        android:visibility="visible"
+        app:layout_constraintEnd_toEndOf="@+id/btnDivide"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/btnDivide"
+        app:layout_constraintTop_toBottomOf="@+id/btnResta" />
+
+    <Button
+        android:id="@+id/btnDivide"
+        android:layout_width="270dp"
+        android:layout_height="70dp"
+        android:text="Divide"
+        android:textColor="#FCFFFFFF"
+        android:background="#5B25E9"
+        android:textSize="20sp"
+        android:visibility="visible"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.503"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/layoutNum2"
-        app:layout_constraintVertical_bias="0.193" />
+        app:layout_constraintTop_toBottomOf="@+id/btnMultiplica"
+        app:layout_constraintVertical_bias="0.318" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
