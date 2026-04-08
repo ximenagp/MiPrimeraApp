@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">MiPrimeraApp</string>
+    <string name="escribe_tu_nombre">Escribe tu Nombre</string>
+    <string name="enviar">Enviar</string>
+    <string name="calculadora">Calculadora</string>
+    <string name="suma">Suma</string>
+    <string name="resta">Resta</string>
+    <string name="multiplica">Multiplica</string>
+    <string name="divide">Divide</string>
+    <string name="ingresa_el_segundo_numero">ingresa el segundo número</string>
+    <string name="ingresa_el_primer_numero">ingresa el primer número</string>
+    <string name="ingresa_el_primer_n_mero">Ingresa el primer número</string>
+    <string name="ingresa_el_segundo_n_mero">Ingresa el segundo número</string>
+    <string name="num1">Num1</string>
+    <string name="num2">Num2</string>
+
+</resources>
