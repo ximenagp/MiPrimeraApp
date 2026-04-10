@@ -11,7 +11,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.function.BiFunction;
+
 public class MainActivity2 extends AppCompatActivity {
+
+    private EditText txtnum1, txtnum2;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,60 +28,37 @@ public class MainActivity2 extends AppCompatActivity {
             return insets;
         });
 
-        //declaración de variables
-        EditText txtnum1 = findViewById(R.id.txtnum1);
-        EditText txtnum2 = findViewById(R.id.txtnum2);
-        Button btnSuma = findViewById(R.id.btnSuma);
-        Button btnResta = findViewById(R.id.btnResta);
-        Button btnMultiplica = findViewById(R.id.btnMultiplica);
-        Button btnDivide = findViewById(R.id.btnDivide);
+        txtnum1 = findViewById(R.id.txtnum1);
+        txtnum2 = findViewById(R.id.txtnum2);
 
-        btnSuma.setOnClickListener(v -> {
-            String num1 = txtnum1.getText().toString();
-            String num2 = txtnum2.getText().toString();
-            if (num1.isEmpty() || num2.isEmpty()) {
+        setupButton(R.id.btnSuma, "suma", (n1, n2) -> n1 + n2);
+        setupButton(R.id.btnResta, "resta", (n1, n2) -> n1 - n2);
+        setupButton(R.id.btnMultiplica, "multiplicación", (n1, n2) -> n1 * n2);
+        setupButton(R.id.btnDivide, "división", (n1, n2) -> n2 != 0 ? n1 / n2 : null);
+    }
+
+    private void setupButton(int buttonId, String operationName, BiFunction<Integer, Integer, Integer> operation) {
+        findViewById(buttonId).setOnClickListener(v -> {
+            String num1Str = txtnum1.getText().toString();
+            String num2Str = txtnum2.getText().toString();
+
+            if (num1Str.isEmpty() || num2Str.isEmpty()) {
                 Toast.makeText(this, "Completa ambos campos", Toast.LENGTH_SHORT).show();
-            } else {
-                int n1 = Integer.parseInt(num1);
-                int n2 = Integer.parseInt(num2);
-                int suma = n1 + n2;
-                Toast.makeText(this, "La suma es: " + suma, Toast.LENGTH_SHORT).show();
+                return;
             }
-        });
-        btnResta.setOnClickListener( v -> {
-            String num1 = txtnum1.getText().toString();
-            String num2 = txtnum2.getText().toString();
-            if (num1.isEmpty() || num2.isEmpty()) {
-                Toast.makeText(this, "Completa ambos campos", Toast.LENGTH_SHORT).show();
-            } else {
-                int n1 = Integer.parseInt(num1);
-                int n2 = Integer.parseInt(num2);
-                int resta = n1 - n2;
-                Toast.makeText(this, "La resta es: " + resta, Toast.LENGTH_SHORT).show();
-            }
-        });
-        btnMultiplica.setOnClickListener( v -> {
-            String num1 = txtnum1.getText().toString();
-            String num2 = txtnum2.getText().toString();
-            if (num1.isEmpty() || num2.isEmpty()) {
-                Toast.makeText(this, "Completa ambos campos", Toast.LENGTH_SHORT).show();
-            } else {
-                int n1 = Integer.parseInt(num1);
-                int n2 = Integer.parseInt(num2);
-                int multiplica = n1 * n2;
-                Toast.makeText(this, "La Multiplicación es: " + multiplica, Toast.LENGTH_SHORT).show();
-            }
-        });
-        btnDivide.setOnClickListener( v -> {
-            String num1 = txtnum1.getText().toString();
-            String num2 = txtnum2.getText().toString();
-            if (num1.isEmpty() || num2.isEmpty()) {
-                Toast.makeText(this, "Completa ambos campos", Toast.LENGTH_SHORT).show();
-            } else {
-                int n1 = Integer.parseInt(num1);
-                int n2 = Integer.parseInt(num2);
-                int divide = n1 / n2;
-                Toast.makeText(this, "La división es: " + divide, Toast.LENGTH_SHORT).show();
+
+            try {
+                int n1 = Integer.parseInt(num1Str);
+                int n2 = Integer.parseInt(num2Str);
+                Integer result = operation.apply(n1, n2);
+
+                if (result == null) {
+                    Toast.makeText(this, "Error: División por cero", Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(this, "La " + operationName + " es: " + result, Toast.LENGTH_SHORT).show();
+                }
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "Ingresa números válidos", Toast.LENGTH_SHORT).show();
             }
         });
     }

@@ -13,5 +13,10 @@
     <string name="ingresa_el_segundo_n_mero">Ingresa el segundo número</string>
     <string name="num1">Num1</string>
     <string name="num2">Num2</string>
+    <string name="ver">Ver</string>
+    <string name="elementos_para_crear_app">Elementos para crear App</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="saludar">Saludar</string>
 
 </resources>

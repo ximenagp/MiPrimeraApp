@@ -20,6 +20,9 @@ public class MainActivity extends AppCompatActivity {
     private EditText txtNombre;
     private Button btnEnviar;
     private Button btnCalculadora;
+    private Button btnVelementos;
+
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,9 +38,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
         // Inicialización de vistas
-        txtNombre = findViewById(R.id.txtNombre);
+        txtNombre = findViewById(R.id.txtNombre2);
         btnEnviar = findViewById(R.id.btnEnviar);
         btnCalculadora = findViewById(R.id.btnCalculadora);
+        btnVelementos = findViewById(R.id.btnVelementos);
 
         if (btnEnviar != null && txtNombre != null) {
             btnEnviar.setOnClickListener(v -> {
@@ -65,5 +69,10 @@ public class MainActivity extends AppCompatActivity {
             Intent intent = new Intent(this, MainActivity2.class);
             startActivity(intent);
         });
+        btnVelementos.setOnClickListener( v -> {
+            Intent intent = new Intent(this, MainActivity3.class);
+            startActivity(intent);
+        });
+        }
     }
 }

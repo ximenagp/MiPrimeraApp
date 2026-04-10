@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name = "txtPequeño"> 14sp</dimen>
+    <dimen name = "txtGrande"> 20sp</dimen>
+    <dimen name = "altoLy"> 70sp</dimen>
+    <dimen name = "anchoLy"> 360sp</dimen>
+</resources>

@@ -9,8 +9,8 @@
 
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/txtnum1"
-        android:layout_width="300dp"
-        android:layout_height="100dp"
+        android:layout_width="297dp"
+        android:layout_height="103dp"
         android:layout_marginTop="92dp"
         app:layout_constraintEnd_toEndOf="@+id/txtnum2"
         app:layout_constraintHorizontal_bias="0.576"
